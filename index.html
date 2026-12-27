@@ -1210,7 +1210,7 @@ var DATA = {"stories":[{"id":"creation","short":"creation","testament":"old","or
       if(seek.style.setProperty) seek.style.setProperty('--sa-p', '0%');
       $('saDur').textContent = fmt(cfg.total);
       $('saCur').textContent = '0:00';
-      $('saLab').textContent = story.full_drama ? ('🎭 ' + (story.badge || '15분 풀 드라마')) : (story.title + ' 구연동화');
+      $('saLab').textContent = story.full_drama ? ('🎭 ' + (story.badge || '15분 풀 드라마').replace('풀 ', '')) : (story.title + ' 구연동화');
     }
     function loadCfg(st, v){
       cfg = cfgFor(st, v);
