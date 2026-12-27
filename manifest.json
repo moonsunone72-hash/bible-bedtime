@@ -1,0 +1,40 @@
+{
+  "id": "./",
+  "name": "밤에 듣는 성경이야기",
+  "short_name": "성경이야기",
+  "description": "달빛 아래 그림책처럼 한 장씩 넘기며 듣는 잠자리 성경 이야기 30편 — 구약 18편 · 신약 12편, 여성·남성 목소리 구연동화.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141522",
+  "theme_color": "#141522",
+  "categories": ["books", "education", "lifestyle"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
