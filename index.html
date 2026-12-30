@@ -2342,15 +2342,22 @@ var CBS_EPS = [[1,"w6iGwxLMFn8","세상을 만드신 하나님, 천지창조, �
     }
 
     /* ── 플레이어 ── */
+    function removeFrames(wrap){
+      Array.prototype.forEach.call(wrap.querySelectorAll('iframe'), function(f){ if(f.parentNode) f.parentNode.removeChild(f); });
+    }
     function paintFrame(){
       var wrap = $('cbsFrameWrap'); if(!wrap) return;
-      Array.prototype.forEach.call(wrap.querySelectorAll('iframe'), function(f){ if(f.parentNode) f.parentNode.removeChild(f); });
       var poster = $('cbsPoster');
       var vid = curVid();
+      var cur = wrap.querySelector('iframe');
       if(st.playing && vid){
+        // 같은 영상이 이미 재생 중이면 iframe을 다시 만들지 않는다 (시청 완료 체크·칩 갱신 때 처음부터 다시 재생되는 것을 막는다)
+        if(cur && cur.getAttribute('data-vid') === vid){ poster.hidden = true; return; }
+        removeFrames(wrap);
         poster.hidden = true;
         var f = document.createElement('iframe');
         f.id = 'cbsFrame';
+        f.setAttribute('data-vid', vid);
         f.setAttribute('src', frameUrl(vid));
         f.setAttribute('title', curTitle());
         f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
@@ -2358,6 +2365,7 @@ var CBS_EPS = [[1,"w6iGwxLMFn8","세상을 만드신 하나님, 천지창조, �
         f.setAttribute('allowfullscreen', '');
         wrap.appendChild(f);
       } else {
+        removeFrames(wrap);
         poster.hidden = false;
         var img = $('cbsPosterImg');
         if(img){ img.src = vid ? ('https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg') : ''; img.alt = ''; }
